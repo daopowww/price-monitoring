@@ -2,8 +2,20 @@
   "name": "@price-monitoring/backend",
   "license": "ISC",
   "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "check-price": "npx tsx ./src/scripts/check-price.ts",
+    "type-check": "tsc"
+  },
   "dependencies": {
     "axios": "^1.21.1",
-    "cheerio": "^1.2.0"
+    "cheerio": "^1.2.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }
