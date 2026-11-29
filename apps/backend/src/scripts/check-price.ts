@@ -1,23 +1,27 @@
 import axios, { AxiosError } from 'axios'
 import process from 'node:process'
-import * as cheerio from 'cheerio'
+import { parsers } from '../data/index.ts'
 
 const args = process.argv.slice(2)
 const defaultValue = 'http://localhost:3000/'
 
 export const checkPrice = async (url: string = defaultValue) => {
+  const hostName = new URL(url).hostname
+  const parser = Object.hasOwn(parsers, hostName)
+    ? parsers[hostName]
+    : undefined
+
+  if (!parser) return console.error(`Неверный URД: ${hostName}`)
+
   try {
     const response = await axios.get(url)
 
-    console.log('Статус', response.status)
+    const data = parser(response.data)
 
-    const $ = cheerio.load(response.data)
+    console.log('Статус', response.status, hostName)
 
-    console.log('Артикул:', $('span.article__value').text().trim())
-    console.log(
-      'Цена:',
-      $('.sticky-sidebar-custom span.price_value').text().trim()
-    )
+    console.log('Артикул:', data?.article)
+    console.log('Цена:', data?.price)
   } catch (err) {
     if (err instanceof AxiosError) {
       return console.error(err.status, err.message)
