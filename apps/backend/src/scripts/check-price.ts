@@ -14,14 +14,12 @@ export const checkPrice = async (url: string = defaultValue) => {
   if (!parser) return console.error(`Неверный URД: ${hostName}`)
 
   try {
-    const response = await axios.get(url)
-
+    const response = await axios.get<string>(url)
     const data = parser(response.data)
 
     console.log('Статус', response.status, hostName)
-
-    console.log('Артикул:', data?.article)
-    console.log('Цена:', data?.price)
+    console.log('Артикул:', data.article)
+    console.log('Цена в копейках:', data.priceKopecks)
   } catch (err) {
     if (err instanceof AxiosError) {
       return console.error(err.status, err.message)
