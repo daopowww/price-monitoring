@@ -4,7 +4,7 @@ export const getLatestPrices = (db: DatabaseSync, productId: number) => {
   return db
     .prepare(
       `
-      SELECT store.name AS store_name, latest.price_kopecks, latest.checked_at
+      SELECT store.name AS storeName, latest.price_kopecks AS priceKopecks, latest.checked_at AS checkedAt
       FROM product_links AS link
       JOIN stores AS store ON store.id = link.store_id
       LEFT JOIN price_checks AS latest ON latest.id = (
