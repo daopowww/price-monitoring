@@ -10,6 +10,14 @@ export const collectProductPrices = async (
   }
 
   const product = db
+    .prepare('SELECT id FROM products WHERE id = ?')
+    .get(productId)
+
+  if (!product) {
+    throw new Error(`Товар с ID ${productId} не найден`)
+  }
+
+  const links = db
     .prepare(
       `
     SELECT id
@@ -20,13 +28,9 @@ export const collectProductPrices = async (
     )
     .all(productId)
 
-  if (!product) {
-    throw new Error(`Товар с ID ${productId} не найден`)
-  }
-
   const results = []
 
-  for (const { id } of product) {
+  for (const { id } of links) {
     if (typeof id !== 'number') {
       throw new Error('Некорректный ID ссылки в базе')
     }

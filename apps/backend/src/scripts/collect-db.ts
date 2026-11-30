@@ -4,7 +4,7 @@ import { collectProductPrices } from '../services/collectProductPrices.ts'
 const db = openDatabase()
 
 try {
-  const data = await collectProductPrices(db, 4)
+  const data = await collectProductPrices(db, 1)
 
   console.log(data)
 } catch (e) {
