@@ -1,4 +1,8 @@
-import { parseAquanet, parseKredstore, type Parser } from '../utils/index.ts'
+import {
+  parseAquanet,
+  parseKredstore,
+  type Parser,
+} from '../lib/parsers/index.ts'
 
 export const HOSTNAMES = {
   KREDSTORE: 'kredstore.ru',
