@@ -1,0 +1,16 @@
+{
+  "name": "price-monitoring",
+  "description": "Практическая работа № 4. Веб-сервис собирает цены на товары одной категории в двух интернет-магазинах. Пользователь может сравнить последние полученные цены и узнать, в каком магазине была зафиксирована минимальная цена за всё время наблюдения.",
+  "license": "ISC",
+  "type": "module",
+  "workspaces": [
+    "apps/backend",
+    "apps/frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev -w ./apps/backend"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
+  }
+}
