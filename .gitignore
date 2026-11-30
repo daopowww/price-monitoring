@@ -88,4 +88,4 @@ fabric.properties
 .idea/httpRequests
 .idea/caches/build_file_checksums.ser
 .idea
-identifier.sqlite
+prices.sqlite
