@@ -15,3 +15,8 @@ VALUES
 ON CONFLICT (product_id, store_id) DO NOTHING;
 
 COMMIT;
+
+INSERT INTO price_checks (product_link_id, status, price_kopecks, error_message)
+VALUES
+    (1, 'success', 649000, NULL),
+    (1, 'error', NULL, 'HTTP 403 Forbidden');
