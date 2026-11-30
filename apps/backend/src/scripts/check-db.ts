@@ -1,9 +1,13 @@
-import { DatabaseSync } from 'node:sqlite'
+import { openDatabase } from '../db/connection.ts'
 
-const db = new DatabaseSync(new URL('../data/prices.sqlite', import.meta.url), {
-  readOnly: true,
-})
+const db = openDatabase()
 
-console.table(db.prepare('SELECT id, url FROM product_links ORDER BY id').all())
-
-db.close()
+try {
+  console.table(
+    db.prepare('SELECT id, url FROM product_links ORDER BY id').all()
+  )
+} catch (e) {
+  console.error('Ошибка:', e instanceof Error ? e.message : String(e))
+} finally {
+  db.close()
+}
