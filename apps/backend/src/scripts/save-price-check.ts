@@ -5,7 +5,7 @@ const db = openDatabase()
 
 const successCheck: SuccessPriceCheck = {
   errorMessage: null,
-  priceKopecks: 400000,
+  priceKopecks: 10,
   productLinkId: 1,
   status: 'success',
 }

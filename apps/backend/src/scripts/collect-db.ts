@@ -1,10 +1,10 @@
 import { openDatabase } from '../db/connection.ts'
-import { collectPrice } from '../services/collectPrice.ts'
+import { collectProductPrices } from '../services/collectProductPrices.ts'
 
 const db = openDatabase()
 
 try {
-  const data = await collectPrice(db, 4)
+  const data = await collectProductPrices(db, 4)
 
   console.log(data)
 } catch (e) {
