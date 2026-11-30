@@ -1,5 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite'
 import { collectPrice } from './collectPrice.ts'
+import { findProductById } from '../db/findProductById.ts'
 
 export const collectProductPrices = async (
   db: DatabaseSync,
@@ -9,9 +10,7 @@ export const collectProductPrices = async (
     throw new Error('ID товара должен быть положительным целым числом')
   }
 
-  const product = db
-    .prepare('SELECT id FROM products WHERE id = ?')
-    .get(productId)
+  const product = findProductById(db, productId)
 
   if (!product) {
     throw new Error(`Товар с ID ${productId} не найден`)
@@ -20,23 +19,24 @@ export const collectProductPrices = async (
   const links = db
     .prepare(
       `
-    SELECT id
-    FROM product_links
-    WHERE product_id = ?
-    ORDER BY id
-  `
+      SELECT pl.id, s.name AS storeName
+      FROM product_links AS pl
+             JOIN stores AS s ON s.id = pl.store_id
+      WHERE pl.product_id = ?
+      ORDER BY pl.id
+    `
     )
     .all(productId)
 
   const results = []
 
-  for (const { id } of links) {
+  for (const { id, storeName } of links) {
     if (typeof id !== 'number') {
       throw new Error('Некорректный ID ссылки в базе')
     }
 
     const result = await collectPrice(db, id)
-    results.push(result)
+    results.push({ ...result, id, storeName })
   }
 
   return results
