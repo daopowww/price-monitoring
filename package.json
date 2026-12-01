@@ -5,7 +5,8 @@
   "type": "module",
   "workspaces": [
     "apps/backend",
-    "apps/frontend"
+    "apps/frontend",
+    "apps/packages"
   ],
   "scripts": {
     "dev:backend": "npm run dev -w ./apps/backend"
