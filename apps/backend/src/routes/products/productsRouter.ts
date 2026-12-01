@@ -7,6 +7,7 @@ import { requireProduct } from '../../http/middleware/index.ts'
 import { resolveStoreLinks } from '../../services/resolveStoreLinks.ts'
 import { createProductSchema } from '@price-monitoring/packages/contracts'
 import { addProduct } from '../../services/addProduct.ts'
+import { getProducts } from '../../db/getProducts.ts'
 
 export const createProductsRouter = (db: DatabaseSync) => {
   const productsRouter = express.Router()
@@ -15,6 +16,7 @@ export const createProductsRouter = (db: DatabaseSync) => {
   productsRouter.get('/:id/prices', checkProduct, getPricesHandler(db))
   productsRouter.post('/:id/collect', checkProduct, collectPricesHandler(db))
   productsRouter.post('/', createProductHandler(db))
+  productsRouter.get('/', getProductsHandler(db))
 
   return productsRouter
 }
@@ -87,4 +89,10 @@ const createProductHandler =
 
       return res.status(500).json({ message: 'Ошибка сервера' })
     }
+  }
+
+const getProductsHandler =
+  (db: DatabaseSync): RequestHandler =>
+  (_, res) => {
+    return res.status(200).json({ products: getProducts(db) })
   }

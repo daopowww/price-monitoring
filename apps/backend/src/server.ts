@@ -16,4 +16,4 @@ app.get('/', async (_, res) => {
   res.status(200).json('<div>Привет как дела у тебя</div>')
 })
 
-app.listen(port, () => {})
+app.listen(port, () => console.log(`Сервер запущен http://localhost:${port}`))
