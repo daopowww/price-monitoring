@@ -1,0 +1,12 @@
+{
+  "name": "@price-monitoring/packages",
+  "version": "1.0.0",
+  "license": "ISC",
+  "type": "module",
+  "exports": {
+    "./contracts": "./contracts/index.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
