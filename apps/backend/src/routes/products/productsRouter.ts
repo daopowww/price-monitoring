@@ -4,6 +4,9 @@ import { getHistoricalMinimum } from '../../db/getHistoricalMinimum.ts'
 import { collectProductPrices } from '../../services/collectProductPrices.ts'
 import type { DatabaseSync } from 'node:sqlite'
 import { requireProduct } from '../../http/middleware/index.ts'
+import { resolveStoreLinks } from '../../services/resolveStoreLinks.ts'
+import { createProductSchema } from '@price-monitoring/packages/contracts'
+import { addProduct } from '../../services/addProduct.ts'
 
 export const createProductsRouter = (db: DatabaseSync) => {
   const productsRouter = express.Router()
@@ -11,6 +14,7 @@ export const createProductsRouter = (db: DatabaseSync) => {
 
   productsRouter.get('/:id/prices', checkProduct, getPricesHandler(db))
   productsRouter.post('/:id/collect', checkProduct, collectPricesHandler(db))
+  productsRouter.post('/', createProductHandler(db))
 
   return productsRouter
 }
@@ -54,5 +58,33 @@ const collectPricesHandler =
           .json({ message: 'Не удалось завершить сбор цен' })
       }
       return res.status(500).json({ message: 'Неизвестная ошибка сервера' })
+    }
+  }
+
+const createProductHandler =
+  (db: DatabaseSync): RequestHandler =>
+  async (req, res) => {
+    const parsedData = createProductSchema.safeParse(req.body)
+
+    if (!parsedData.success)
+      return res
+        .status(400)
+        .json({ message: 'Неверные данные', errors: parsedData.error.issues })
+
+    const linksWithStores = resolveStoreLinks(parsedData.data.links)
+
+    if (linksWithStores === null)
+      return res
+        .status(400)
+        .json({ message: 'Укажите по одной ссылке на Kredstore и Aquanet' })
+
+    try {
+      const productId = addProduct(db, parsedData.data, linksWithStores)
+
+      return res.status(201).json({ id: productId })
+    } catch (e) {
+      console.error(e)
+
+      return res.status(500).json({ message: 'Ошибка сервера' })
     }
   }

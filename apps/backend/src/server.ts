@@ -6,6 +6,8 @@ const app = express()
 
 const db = openDatabase()
 
+app.use(express.json())
+
 app.use('/api/products', createProductsRouter(db))
 
 const port = process.env.PORT || 3000
