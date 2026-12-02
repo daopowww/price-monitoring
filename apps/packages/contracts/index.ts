@@ -6,3 +6,14 @@ export const createProductSchema = z.object({
   article: z.string().trim().min(1),
   links: z.array(z.string().trim().min(1).pipe(z.httpUrl())).length(2),
 })
+
+export const productSchema = z.object({
+  productId: z.number(),
+  productName: z.string().trim().min(1),
+  productBrand: z.string().trim().min(1),
+  productArticle: z.string().trim().min(1),
+})
+
+export const responseProductSchema = z.object({
+  products: z.array(productSchema),
+})
