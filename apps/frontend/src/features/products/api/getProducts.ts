@@ -10,7 +10,8 @@ export const getProducts = async () => {
 
   const parsedData = responseProductSchema.safeParse(data)
 
-  if (!parsedData.success) return []
+  if (!parsedData.success)
+    throw new Error('Сервер вернул список товаров в неожиданном формате')
 
   return parsedData.data.products
 }

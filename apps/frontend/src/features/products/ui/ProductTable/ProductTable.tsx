@@ -25,9 +25,9 @@ export const ProductTable = ({ products }: ProductTableProps) => {
       <TableBody>
         {products.map((product) => (
           <TableRow key={product.productId}>
-            <TableCell>{product.productName}</TableCell>
+            <TableCell>{product.productName ?? '-'}</TableCell>
             <TableCell>{product.productBrand}</TableCell>
-            <TableCell>{product.productArticle}</TableCell>
+            <TableCell>{product.productArticle ?? '-'}</TableCell>
           </TableRow>
         ))}
       </TableBody>

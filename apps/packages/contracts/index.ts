@@ -9,9 +9,9 @@ export const createProductSchema = z.object({
 
 export const productSchema = z.object({
   productId: z.number(),
-  productName: z.string().trim().min(1),
+  productName: z.string().trim().min(1).nullable(),
   productBrand: z.string().trim().min(1),
-  productArticle: z.string().trim().min(1),
+  productArticle: z.string().trim().min(1).nullable(),
 })
 
 export const responseProductSchema = z.object({

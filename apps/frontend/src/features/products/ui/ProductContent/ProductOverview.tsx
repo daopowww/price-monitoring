@@ -10,7 +10,11 @@ export const ProductOverview = ({ products }: ProductOverviewProps) => {
   return (
     <Card>
       <CardContent>
-        <ProductTable products={products} />
+        {products.length === 0 ? (
+          <span>Пока нет товаров</span>
+        ) : (
+          <ProductTable products={products} />
+        )}
       </CardContent>
     </Card>
   )
