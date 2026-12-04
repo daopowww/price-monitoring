@@ -1,11 +1,13 @@
 import { createBrowserRouter } from 'react-router'
 import { ProductLayout } from '@/features/products/layouts'
 import {
+  collectProductAction,
   productDetailsLoader,
   ProductDetailsPage,
   productLoader,
   ProductPage,
 } from '@/features/products/pages'
+import { ProductDetailsError } from '@/features/products/ui/ProductDetailsContent'
 
 export const router = createBrowserRouter([
   {
@@ -21,6 +23,8 @@ export const router = createBrowserRouter([
         path: ':productId',
         element: <ProductDetailsPage />,
         loader: productDetailsLoader,
+        action: collectProductAction,
+        errorElement: <ProductDetailsError />,
       },
     ],
   },

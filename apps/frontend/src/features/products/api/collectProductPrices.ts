@@ -1,17 +1,31 @@
 import { collectPricesResponseSchema } from '@price-monitoring/packages/contracts'
 
+export class HttpError extends Error {
+  readonly status: number
+
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
 export const collectProductPrices = async (id: string) => {
-  const response = await fetch(`/api/products/${id}/collect`)
+  const response = await fetch(`/api/products/${id}/collect`, {
+    method: 'POST',
+  })
 
-  if (!response.ok)
-    throw new Error(`Произошла ошибка при сборе товаров. ${response.status}`)
+  const body: unknown = await response.json().catch(() => undefined)
+  const parsedData = collectPricesResponseSchema.safeParse(body)
 
-  const data = await response.json()
-
-  const parsedData = collectPricesResponseSchema.safeParse(data)
+  if (!response.ok) {
+    const message = parsedData.success
+      ? parsedData.data.message
+      : `Запрос на сбор цен завершился с ошибкой HTTP ${response.status}`
+    throw new HttpError(response.status, message)
+  }
 
   if (!parsedData.success)
-    throw new Error('Сервер вернул список товаров в неожиданном формате')
+    throw new Error('Сервер вернул результат сбора цен в неожиданном формате')
 
   return parsedData.data
 }

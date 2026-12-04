@@ -1,6 +1,11 @@
 import { RouterProvider } from 'react-router'
 import { router } from '@/app/router.tsx'
+import { Toaster } from '@/components/ui/toast.tsx'
 
 export const App = () => {
-  return <RouterProvider router={router} />
+  return (
+    <Toaster>
+      <RouterProvider router={router} />
+    </Toaster>
+  )
 }
