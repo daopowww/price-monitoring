@@ -1,4 +1,4 @@
-import type { ProductType } from '@/features/products/api/types'
+import type { ProductType } from '@/features/products/types'
 import { Card, CardContent } from '@/components/ui/card.tsx'
 import { ProductTable } from '@/features/products/ui/ProductTable/ProductTable.tsx'
 

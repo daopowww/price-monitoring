@@ -14,6 +14,23 @@ export const productSchema = z.object({
   productArticle: z.string().trim().min(1).nullable(),
 })
 
+export const latestPriceSchema = z.object({
+  storeName: z.string().trim().min(1),
+  priceKopecks: z.number().int().min(0).nullable(),
+  checkedAt: z.string().trim().min(1).nullable(),
+})
+
+export const historicalMinimumSchema = z.object({
+  storeName: z.string().trim().min(1),
+  priceKopecks: z.number().int().min(0),
+  checkedAt: z.string().trim().min(1),
+})
+
+export const responseProductDetailsSchema = z.object({
+  latestPrices: z.array(latestPriceSchema),
+  historicalMinimum: historicalMinimumSchema.nullable(),
+})
+
 export const responseProductSchema = z.object({
   products: z.array(productSchema),
 })

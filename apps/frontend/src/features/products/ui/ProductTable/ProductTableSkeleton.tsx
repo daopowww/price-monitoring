@@ -9,7 +9,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton.tsx'
 
 export const ProductTableSkeleton = () => {
-  const columns = Array.from({ length: 3 })
+  const columns = Array.from({ length: 4 })
 
   return (
     <Table>

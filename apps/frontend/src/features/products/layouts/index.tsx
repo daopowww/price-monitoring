@@ -1,21 +1,23 @@
 import { Card, CardHeader, CardTitle } from '@/components/ui/card.tsx'
-import { ProductContent } from '@/features/products/ui/ProductContent/ProductContent.tsx'
+import { Outlet, useLocation } from 'react-router'
 
-export const ProductPage = () => {
+export const ProductLayout = () => {
+  const { pathname } = useLocation()
+
+  const title = pathname === '/products' ? 'Товары' : 'Подробности о товаре'
+
   return (
     <div className="flex flex-col p-8">
       <header>
         <Card>
           <CardHeader>
             <CardTitle>
-              <h1 className="text-4xl">Товары</h1>
+              <h1 className="text-4xl">{title}</h1>
             </CardTitle>
           </CardHeader>
         </Card>
       </header>
-      <main>
-        <ProductContent />
-      </main>
+      <Outlet />
     </div>
   )
 }

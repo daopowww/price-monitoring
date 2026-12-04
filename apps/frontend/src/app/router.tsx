@@ -1,11 +1,31 @@
 import { createBrowserRouter } from 'react-router'
-import { ProductPage } from '@/features/products/page/ProductPage.tsx'
-import { productPageLoader } from '@/features/products/page/loader.ts'
+import { ProductLayout } from '@/features/products/layouts'
+import {
+  productDetailsLoader,
+  ProductDetailsPage,
+  productLoader,
+  ProductPage,
+} from '@/features/products/pages'
 
 export const router = createBrowserRouter([
   {
-    path: '/',
-    element: <ProductPage />,
-    loader: productPageLoader,
+    path: '/products',
+    element: <ProductLayout />,
+    children: [
+      {
+        index: true,
+        element: <ProductPage />,
+        loader: productLoader,
+      },
+      {
+        path: ':productId',
+        element: <ProductDetailsPage />,
+        loader: productDetailsLoader,
+      },
+    ],
+  },
+  {
+    path: '*',
+    loader: () => navigation.navigate('/products'),
   },
 ])
