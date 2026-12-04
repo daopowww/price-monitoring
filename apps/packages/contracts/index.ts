@@ -34,3 +34,7 @@ export const responseProductDetailsSchema = z.object({
 export const responseProductSchema = z.object({
   products: z.array(productSchema),
 })
+
+export const collectPricesResponseSchema = z.object({
+  message: z.string().trim().min(1),
+})
