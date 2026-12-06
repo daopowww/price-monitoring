@@ -1,13 +1,5 @@
 import { collectPricesResponseSchema } from '@price-monitoring/packages/contracts'
-
-export class HttpError extends Error {
-  readonly status: number
-
-  constructor(status: number, message: string) {
-    super(message)
-    this.status = status
-  }
-}
+import { HttpError } from '@/lib/HttpError.ts'
 
 export const collectProductPrices = async (id: string) => {
   const response = await fetch(`/api/products/${id}/collect`, {

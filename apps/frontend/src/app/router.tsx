@@ -8,6 +8,7 @@ import {
   ProductPage,
 } from '@/features/products/pages'
 import { ProductDetailsError } from '@/features/products/ui/ProductDetailsContent'
+import { addProductAction } from '@/features/products/pages/actions/addProductAction.ts'
 
 export const router = createBrowserRouter([
   {
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
         index: true,
         element: <ProductPage />,
         loader: productLoader,
+        action: addProductAction,
       },
       {
         path: ':productId',
